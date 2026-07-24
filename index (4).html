@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Per Se — 10 Columbus Circle, New York</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#152230;
+    --ink-2:#0d161f;
+    --parchment:#f3eee2;
+    --parchment-2:#e8dfc9;
+    --charcoal:#28241d;
+    --brass:#a3894f;
+    --brass-light:#d3bd85;
+    --line: rgba(163,137,79,0.35);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--parchment);
+    color:var(--charcoal);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  ::selection{background:var(--brass-light); color:var(--ink);}
+
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:500; letter-spacing:0.01em; }
+
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    font-size:12px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--brass);
+  }
+
+  a{color:inherit;}
+  :focus-visible{ outline:2px solid var(--brass); outline-offset:3px; }
+
+  /* ---------- HERO / DOOR ---------- */
+  .hero{
+    position:relative;
+    height:100vh;
+    min-height:640px;
+    background:radial-gradient(120% 140% at 50% 20%, #1c2c3d 0%, var(--ink) 55%, var(--ink-2) 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .hero-title{
+    position:absolute;
+    top:12%;
+    left:50%;
+    transform:translateX(-50%);
+    text-align:center;
+    z-index:5;
+    color:var(--parchment);
+    pointer-events:none;
+  }
+  .hero-title h1{
+    font-size:clamp(2.6rem, 7vw, 5rem);
+    letter-spacing:0.06em;
+    color:#f4efe2;
+  }
+  .hero-title .eyebrow{ color:var(--brass-light); margin-bottom:14px; display:block;}
+  .hero-sub{
+    margin-top:16px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.15rem;
+    color:#cfd6dd;
+  }
+
+  .doorway{
+    position:relative;
+    width:min(60vw, 560px);
+    height:min(78vh, 720px);
+    perspective:2400px;
+  }
+  .frame{
+    position:absolute; inset:-14px;
+    border:2px solid var(--brass);
+    box-shadow: 0 0 0 8px var(--ink-2), inset 0 0 40px rgba(0,0,0,0.5);
+  }
+  .threshold{
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, #efe9da 0%, #e6dfc9 40%, #cfc4a3 100%);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .threshold .glow-text{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:#7d6a41;
+    font-size:1.1rem;
+    text-align:center;
+    padding:0 20px;
+    opacity:0.85;
+  }
+  .door{
+    position:absolute;
+    top:0; bottom:0;
+    width:50%;
+    background: linear-gradient(160deg, #1e3550 0%, #16283e 45%, #0f1e30 100%);
+    border:1px solid #0a141f;
+    transform-style:preserve-3d;
+    will-change:transform;
+    box-shadow: inset 0 0 60px rgba(0,0,0,0.45);
+  }
+  .door::before{ /* raised panel */
+    content:"";
+    position:absolute; inset:14% 16%;
+    border:2px solid rgba(211,189,133,0.35);
+    box-shadow: inset 0 0 18px rgba(0,0,0,0.4), 0 0 0 6px rgba(0,0,0,0.15);
+  }
+  .door.left{ left:0; transform-origin:left center; }
+  .door.right{ right:0; transform-origin:right center; }
+  .knob{
+    position:absolute;
+    width:11px; height:11px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--brass-light), var(--brass) 60%, #6d5a30 100%);
+    top:50%; transform:translateY(-50%);
+    box-shadow:0 0 6px rgba(0,0,0,0.5);
+  }
+  .door.left .knob{ right:10%; }
+  .door.right .knob{ left:10%; }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:34px; left:50%; transform:translateX(-50%);
+    color:var(--brass-light);
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    z-index:5;
+  }
+  .scroll-cue .stem{ width:1px; height:34px; background:linear-gradient(var(--brass-light), transparent); animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:120px 8vw; max-width:1180px; margin:0 auto; }
+  .reveal{ opacity:0; transform:translateY(28px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+
+  .split{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:800px){ .split{ grid-template-columns:1fr; gap:36px; } section{ padding:90px 7vw; } }
+
+  .about h2{ font-size:clamp(2rem, 4vw, 2.8rem); margin-bottom:22px; }
+  .about p{ max-width:52ch; }
+  .rule{ width:64px; height:2px; background:var(--brass); margin:26px 0; border:none; }
+
+  .quote-block{
+    border-left:2px solid var(--brass);
+    padding-left:28px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:#3a3427;
+  }
+
+  /* signature dish */
+  .signature{
+    background:var(--ink);
+    color:var(--parchment);
+    border-radius:2px;
+  }
+  .signature-inner{
+    display:grid;
+    grid-template-columns:0.85fr 1.15fr;
+    gap:60px;
+    align-items:center;
+  }
+  @media (max-width:800px){ .signature-inner{ grid-template-columns:1fr; } }
+  .signature .eyebrow{ color:var(--brass-light); }
+  .signature h2{ color:#f4efe2; font-size:clamp(1.9rem,3.6vw,2.5rem); margin:14px 0 20px; }
+  .signature p{ color:#cdd3d9; max-width:56ch; }
+  .plate{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    max-width:340px;
+    margin:0 auto;
+  }
+  .plate svg{ width:100%; height:100%; }
+
+  /* menu card */
+  .menu-card{
+    background:var(--parchment-2);
+    border:1px solid var(--line);
+    padding:56px clamp(24px,5vw,72px);
+    position:relative;
+  }
+  .menu-card::before, .menu-card::after{
+    content:"";
+    position:absolute; left:50%; transform:translateX(-50%);
+    width:40px; height:1px; background:var(--brass);
+  }
+  .menu-card::before{ top:22px; }
+  .menu-card::after{ bottom:22px; }
+  .menu-head{ text-align:center; margin-bottom:40px; }
+  .menu-head h2{ font-size:clamp(1.8rem,3.4vw,2.4rem); margin-top:10px; }
+  .menu-price{ font-family:'Jost',sans-serif; letter-spacing:0.12em; color:var(--brass); margin-top:8px; font-size:14px; }
+
+  .menu-cols{ display:grid; grid-template-columns:1fr 1fr; gap:48px; }
+  @media (max-width:800px){ .menu-cols{ grid-template-columns:1fr; } }
+  .menu-cols h3{ font-size:1.15rem; font-style:italic; color:var(--brass); margin-bottom:14px; font-weight:500; }
+  .menu-cols ul{ list-style:none; }
+  .menu-cols li{ padding:10px 0; border-bottom:1px dotted var(--line); color:#4a4536; }
+  .menu-cols li:last-child{ border-bottom:none; }
+  .menu-note{ margin-top:34px; text-align:center; font-family:'Jost',sans-serif; font-size:12.5px; color:#7a725a; letter-spacing:0.03em; }
+
+  /* hours + reservations */
+  .info-strip{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  @media (max-width:800px){ .info-strip{ grid-template-columns:1fr; } }
+  .info-cell{ background:var(--parchment); padding:40px 32px; }
+  .info-cell h3{ font-size:1.2rem; margin-bottom:12px; }
+  .info-cell p{ font-size:1.02rem; color:#4a4536; }
+  .cta-link{
+    display:inline-block;
+    margin-top:16px;
+    font-family:'Jost',sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink);
+    border-bottom:1px solid var(--brass);
+    padding-bottom:3px;
+    text-decoration:none;
+    transition:color .2s ease;
+  }
+  .cta-link:hover{ color:var(--brass); }
+
+  /* location */
+  .location{ text-align:center; }
+  .location .eyebrow{ display:block; margin-bottom:14px; }
+  .location h2{ font-size:clamp(1.8rem,3.4vw,2.4rem); }
+  .location address{ font-style:normal; margin-top:18px; color:#4a4536; font-size:1.15rem; }
+  .map-frame{
+    margin:44px auto 0;
+    max-width:640px;
+    border:1px solid var(--line);
+    padding:6px;
+    background:var(--parchment-2);
+  }
+  .map-frame iframe{ width:100%; height:320px; border:0; display:block; filter:grayscale(0.15) contrast(1.02); }
+
+  footer{
+    background:var(--ink-2);
+    color:#9aa3ab;
+    text-align:center;
+    padding:48px 20px 40px;
+    font-family:'Jost', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+  }
+  footer .fname{ font-family:'Fraunces',serif; color:var(--brass-light); font-size:1.1rem; letter-spacing:0.08em; margin-bottom:10px; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .door{ transition:none !important; }
+    .reveal{ transition:none; opacity:1; transform:none; }
+    .scroll-cue .stem{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero" id="hero">
+  <div class="hero-title">
+    <span class="eyebrow">Thomas Keller</span>
+    <h1>Per&nbsp;Se</h1>
+    <p class="hero-sub">Behind the blue doors, Columbus Circle</p>
+  </div>
+
+  <div class="doorway">
+    <div class="threshold">
+      <p class="glow-text">10 Columbus Circle · Fourth Floor<br>overlooking Central Park</p>
+    </div>
+    <div class="frame"></div>
+    <div class="door left" id="doorLeft"><span class="knob"></span></div>
+    <div class="door right" id="doorRight"><span class="knob"></span></div>
+  </div>
+
+  <div class="scroll-cue"><span>Enter</span><span class="stem"></span></div>
+</section>
+
+<section class="about">
+  <div class="split">
+    <div class="reveal">
+      <span class="eyebrow">The House</span>
+      <h2>An East Coast address for a Napa Valley idea</h2>
+      <hr class="rule">
+      <p>In 2004, Thomas Keller carried the discipline of The French Laundry across the country and set it four floors above Columbus Circle. Per Se kept the same deep blue doors as its Yountville sibling, but traded vineyard rows for a dining room glazed in Central Park.</p>
+    </div>
+    <div class="reveal">
+      <blockquote class="quote-block">A kitchen that writes its tasting menus fresh each morning, so no two evenings at the table are quite the same.</blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="signature reveal">
+  <div class="signature-inner">
+    <div class="plate">
+      <svg viewBox="0 0 300 300" fill="none">
+        <circle cx="150" cy="150" r="140" stroke="#d3bd85" stroke-width="1.5" opacity="0.55"/>
+        <circle cx="150" cy="150" r="112" fill="#1b2c40"/>
+        <ellipse cx="150" cy="150" rx="70" ry="46" fill="#233c58"/>
+        <g opacity="0.9">
+          <ellipse cx="120" cy="140" rx="26" ry="17" fill="#e9e2cf"/>
+          <ellipse cx="168" cy="150" rx="24" ry="16" fill="#e2dabf"/>
+          <ellipse cx="140" cy="168" rx="22" ry="14" fill="#ded5b8"/>
+        </g>
+        <circle cx="122" cy="138" r="4" fill="#3a2f22"/>
+        <circle cx="168" cy="148" r="3.5" fill="#3a2f22"/>
+        <circle cx="141" cy="166" r="3.5" fill="#3a2f22"/>
+        <g stroke="#d3bd85" stroke-width="1.4" opacity="0.85">
+          <line x1="150" y1="150" x2="150" y2="96"/>
+          <path d="M150 96 q6 -6 0 -12 q-6 6 0 12z" fill="#d3bd85" stroke="none"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">The Calling Card</span>
+      <h2>Oysters and Pearls</h2>
+      <p>Island Creek oysters folded into a sabayon of pearl tapioca, finished with caviar. It has opened the tasting menu since the restaurant's first service and remains the one constant on a menu that otherwise changes with the season.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="menu-card reveal">
+    <div class="menu-head">
+      <span class="eyebrow">This Evening</span>
+      <h2>The Tasting Menus</h2>
+      <p class="menu-price">Chef's Tasting &amp; Vegetable Tasting · written daily · reservation required</p>
+    </div>
+    <div class="menu-cols">
+      <div>
+        <h3>Chef's Tasting Menu</h3>
+        <ul>
+          <li>Oysters and Pearls</li>
+          <li>A study in market fish</li>
+          <li>Poultry or game, by season</li>
+          <li>Selections from the cheese cart</li>
+          <li>A grand dessert finale</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tasting of Vegetables</h3>
+        <ul>
+          <li>Garden preparations, à la minute</li>
+          <li>A composed grain or legume course</li>
+          <li>Seasonal produce, several ways</li>
+          <li>Selections from the cheese cart</li>
+          <li>A grand dessert finale</li>
+        </ul>
+      </div>
+    </div>
+    <p class="menu-note">Both menus are composed fresh each day and priced per guest at the table. The Salon offers a shorter à la carte format without a reservation, space permitting.</p>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="reveal">
+    <div class="info-strip">
+      <div class="info-cell">
+        <span class="eyebrow">Hours</span>
+        <h3>Dinner, nightly</h3>
+        <p>Seatings from 4:30&nbsp;pm to 9:00&nbsp;pm, seven days a week.</p>
+      </div>
+      <div class="info-cell">
+        <span class="eyebrow">Reservations</span>
+        <h3>Booked one month out</h3>
+        <p>Tables open exactly thirty days ahead. A cancellation fee applies inside seven days.</p>
+        <a class="cta-link" href="https://www.exploretock.com/perse" target="_blank" rel="noopener">Reserve on Tock</a>
+      </div>
+      <div class="info-cell">
+        <span class="eyebrow">By Phone</span>
+        <h3>Speak with the house</h3>
+        <p>For parties, the Salon, or special occasions.</p>
+        <a class="cta-link" href="tel:+12128239335">(212) 823-9335</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="location reveal">
+  <span class="eyebrow">Find the Doors</span>
+  <h2>10 Columbus Circle, Fourth Floor</h2>
+  <address>New York, NY 10019 · inside the Deutsche Bank Center, above Columbus Circle</address>
+  <div class="map-frame">
+    <iframe loading="lazy" src="https://www.google.com/maps?q=Per+Se,+10+Columbus+Circle,+New+York,+NY&output=embed" title="Map to Per Se"></iframe>
+  </div>
+</section>
+
+<footer>
+  <div class="fname">PER&nbsp;SE</div>
+  <div>10 Columbus Circle · New York, NY 10019 · (212) 823-9335</div>
+  <div style="margin-top:8px; opacity:0.7;">Fan tribute page · not an official Per Se or Thomas Keller Restaurant Group website</div>
+</footer>
+
+<script>
+  // Door-opening scroll interaction
+  const left = document.getElementById('doorLeft');
+  const right = document.getElementById('doorRight');
+  const hero = document.getElementById('hero');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function onScroll(){
+    if(reduceMotion) return;
+    const h = hero.offsetHeight;
+    const progress = Math.min(Math.max(window.scrollY / (h*0.9), 0), 1);
+    const angle = progress * 100; // degrees
+    left.style.transform = `rotateY(-${angle}deg)`;
+    right.style.transform = `rotateY(${angle}deg)`;
+    hero.style.opacity = 1 - progress*0.35;
+  }
+  window.addEventListener('scroll', ()=> requestAnimationFrame(onScroll), {passive:true});
+  onScroll();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
